@@ -7,15 +7,16 @@
       "1dyne/sam-stock-audit-mate hardware/housing/FINAL/*.stl (copied to examples/sam-stl, MIT)"
     ],
     "conversion": [
-      "Same as sam-scale.json, except the pedestal join: the seed before 1dyne/vibe-forge commit cc4ff63 said method = slot, detail '흰 보드의 왼쪽 밑에 밀어 넣고, ㄴ자의 세운 턱이 보드 뒤에 오게 놓음' (slide it under the left side of the board). The space under the AtomS3 is ATOM_Z0 − FLOOR = 6.8 mm (measured stack, .scad) and the pedestal block is 6.8 mm tall. Nothing else holds it."
+      "Same as sam-scale.json, except the pedestal join: the seed before 1dyne/vibe-forge commit cc4ff63 said method = slot, detail '흰 보드의 왼쪽 밑에 밀어 넣고, ㄴ자의 세운 턱이 보드 뒤에 오게 놓음' (slide it under the left side of the board). The space under the AtomS3 is ATOM_Z0 − FLOOR = 6.8 mm (measured stack, .scad) and the pedestal block is 6.8 mm tall. Nothing else holds it.",
+      "The seed's toleranceMm 0.3 (and the .scad TOL) is a design allowance, not printer error. It is not used as process.dimensionalErrorMm: the printer's real error is unknown, so worst-case fit checks use the assumed default (rule fit-margin, marked in the evidence). The 0.3 mm clearances are visible in the sizes themselves (Ø2.4 pins in Ø2.7 holes, 13.3 cover in a 13.6 notch).",
+      "Part, feature and fit names are Korean display names for messages; ids stay in `affected`."
     ]
   },
   "process": {
     "kind": "fdm",
     "nozzleMm": 0.4,
     "material": "PLA",
-    "supportsAllowed": false,
-    "toleranceMm": 0.3
+    "supportsAllowed": false
   },
   "parts": [
     {
@@ -30,6 +31,7 @@
       "features": [
         {
           "id": "side-wall",
+          "name": "옆벽",
           "type": "wall",
           "thicknessMm": 1.2,
           "heightMm": 21,
@@ -38,6 +40,7 @@
         },
         {
           "id": "floor",
+          "name": "바닥",
           "type": "wall",
           "thicknessMm": 2,
           "freeStanding": false,
@@ -45,6 +48,7 @@
         },
         {
           "id": "brow-boss-1",
+          "name": "띠 고정 기둥 1",
           "type": "boss",
           "outerDiameterMm": 6,
           "holeDiameterMm": 2.7,
@@ -52,6 +56,7 @@
         },
         {
           "id": "brow-boss-2",
+          "name": "띠 고정 기둥 2",
           "type": "boss",
           "outerDiameterMm": 6,
           "holeDiameterMm": 2.7,
@@ -59,6 +64,7 @@
         },
         {
           "id": "pin-hole-1",
+          "name": "핀 구멍 1",
           "type": "hole",
           "diameterMm": 2.7,
           "axis": "vertical",
@@ -67,6 +73,7 @@
         },
         {
           "id": "pin-hole-2",
+          "name": "핀 구멍 2",
           "type": "hole",
           "diameterMm": 2.7,
           "axis": "vertical",
@@ -75,6 +82,7 @@
         },
         {
           "id": "pin-hole-3",
+          "name": "핀 구멍 3",
           "type": "hole",
           "diameterMm": 2.7,
           "axis": "vertical",
@@ -84,6 +92,7 @@
         },
         {
           "id": "cable-post-1",
+          "name": "선 감는 기둥 1",
           "type": "pin",
           "diameterMm": 3.5,
           "heightMm": 9,
@@ -92,6 +101,7 @@
         },
         {
           "id": "cable-post-2",
+          "name": "선 감는 기둥 2",
           "type": "pin",
           "diameterMm": 3.5,
           "heightMm": 9,
@@ -99,6 +109,7 @@
         },
         {
           "id": "m5-loadcell-1",
+          "name": "로드셀 고정 나사 자리 1(M5)",
           "type": "screw",
           "screw": "M5",
           "method": "clearance",
@@ -111,6 +122,7 @@
         },
         {
           "id": "m5-loadcell-2",
+          "name": "로드셀 고정 나사 자리 2(M5)",
           "type": "screw",
           "screw": "M5",
           "method": "clearance",
@@ -122,6 +134,7 @@
         },
         {
           "id": "usb-c-notch",
+          "name": "USB-C 홈",
           "type": "opening",
           "widthMm": 13.6,
           "heightMm": 8.05,
@@ -134,6 +147,7 @@
         },
         {
           "id": "board-gap",
+          "name": "보드 밑 빈자리",
           "type": "slot",
           "widthMm": 6.8,
           "note": "floor top to AtomS3 underside (ATOM_Z0 − FLOOR); set by the board stack, not by printing"
@@ -152,12 +166,14 @@
       "features": [
         {
           "id": "plate",
+          "name": "판",
           "type": "wall",
           "thicknessMm": 3,
           "freeStanding": false
         },
         {
           "id": "rib",
+          "name": "보강 날개",
           "type": "wall",
           "thicknessMm": 1.6,
           "heightMm": 2,
@@ -165,6 +181,7 @@
         },
         {
           "id": "pin-1",
+          "name": "고정 핀 1",
           "type": "pin",
           "diameterMm": 2.4,
           "heightMm": 4,
@@ -172,6 +189,7 @@
         },
         {
           "id": "pin-2",
+          "name": "고정 핀 2",
           "type": "pin",
           "diameterMm": 2.4,
           "heightMm": 4,
@@ -179,6 +197,7 @@
         },
         {
           "id": "pin-3",
+          "name": "고정 핀 3",
           "type": "pin",
           "diameterMm": 2.4,
           "heightMm": 4,
@@ -198,6 +217,7 @@
       "features": [
         {
           "id": "plate",
+          "name": "판",
           "type": "wall",
           "thicknessMm": 2.4,
           "freeStanding": false,
@@ -205,6 +225,7 @@
         },
         {
           "id": "rib",
+          "name": "보강 날개",
           "type": "wall",
           "thicknessMm": 2,
           "heightMm": 2.5,
@@ -212,6 +233,7 @@
         },
         {
           "id": "m4-loadcell-1",
+          "name": "로드셀 나사 자리 1(M4)",
           "type": "screw",
           "screw": "M4",
           "method": "clearance",
@@ -224,6 +246,7 @@
         },
         {
           "id": "m4-loadcell-2",
+          "name": "로드셀 나사 자리 2(M4)",
           "type": "screw",
           "screw": "M4",
           "method": "clearance",
@@ -247,12 +270,14 @@
       "features": [
         {
           "id": "block",
+          "name": "받침 몸통",
           "type": "tab",
           "thicknessMm": 6.8,
           "note": "ATOM_Z0 − FLOOR: fills the space under the AtomS3"
         },
         {
           "id": "back-lip",
+          "name": "뒤 턱",
           "type": "wall",
           "thicknessMm": 2,
           "heightMm": 6,
@@ -273,12 +298,14 @@
       "features": [
         {
           "id": "plug",
+          "name": "홈에 끼는 부분",
           "type": "tab",
           "thicknessMm": 13.3,
           "note": "width of the part that goes into the 13.6 mm notch"
         },
         {
           "id": "rim",
+          "name": "테두리",
           "type": "wall",
           "thicknessMm": 0.8,
           "freeStanding": false
@@ -289,6 +316,7 @@
   "fits": [
     {
       "id": "brow-pins",
+      "name": "앞쪽 띠 고정 핀(3개)",
       "kind": "slip",
       "hole": {
         "part": "body",
@@ -299,10 +327,12 @@
         "feature": "pin-1"
       },
       "retention": "friction",
-      "note": "Seed says join = snap ('핀 3개를 몸통 보스 구멍에 끼움'), but the .scad has plain Ø2.4 pins in Ø2.7 holes, no hook. Same for all three pins."
+      "note": "Seed says join = snap ('핀 3개를 몸통 보스 구멍에 끼움'), but the .scad has plain Ø2.4 pins in Ø2.7 holes, no hook. Same for all three pins.",
+      "designClearanceMm": 0.3
     },
     {
       "id": "usbcap-in-notch",
+      "name": "USB-C 마개",
       "kind": "slip",
       "hole": {
         "part": "body",
@@ -314,10 +344,12 @@
         "feature": "plug"
       },
       "retention": "friction",
-      "note": "removable cover, pulled out by the finger tab"
+      "note": "removable cover, pulled out by the finger tab",
+      "designClearanceMm": 0.3
     },
     {
       "id": "pedestal-under-board",
+      "name": "보드 밑에 밀어 넣는 받침대",
       "kind": "slot",
       "hole": {
         "part": "body",
@@ -328,7 +360,8 @@
         "feature": "block"
       },
       "retention": "none",
-      "note": "seed before cc4ff63: join method slot"
+      "note": "seed before cc4ff63: join method slot",
+      "designClearanceMm": 0
     }
   ]
 }
