@@ -13,6 +13,6 @@ describe("heat-insert-hole", () => {
   it("skips (does not guess) without datasheet values", () => {
     const r = only("heat-insert-hole", input([{ id: "i", type: "screw", screw: "M3", method: "heat_insert", holeDiameterMm: 4 }]));
     expect(r.findings).toEqual([]);
-    expect(r.skipped.map((s) => s.why).join(" ")).toContain("insert.recommendedHoleMm");
+    expect(r.skipped.flatMap((s) => s.needs)).toContain("p.i.insert.recommendedHoleMm");
   });
 });

@@ -18,7 +18,8 @@ describe("Samantha scale example", () => {
     expect(ids(v0, "fit-retention")).toContain("pedestal-under-board");
     expect(ids(final, "fit-clearance")).not.toContain("pedestal-under-board");
     const f = v0.findings.find((x) => x.ruleId === "fit-clearance" && x.affected[0] === "pedestal-under-board")!;
-    expect(f.evidence).toContain("-0.6~0.6");
+    expect(f.message).toContain("틈이 0");
+    expect(f.message).toContain("보드 밑에 밀어 넣는 받침대");
   });
   it("flags the screws that clamp PLA in the load cell's force path (the drift seen on 2026-11-28)", () => {
     expect(ids(final, "clamped-plastic-creep").sort()).toEqual(["body.m5-loadcell-1", "body.m5-loadcell-2", "pan.m4-loadcell-1", "pan.m4-loadcell-2"]);

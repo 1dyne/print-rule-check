@@ -5,9 +5,9 @@ describe("wall-too-thin", () => {
   it("passes a wall of two line widths", () => {
     expect(only("wall-too-thin", input([{ id: "w", type: "wall", thicknessMm: 0.8 }])).findings).toEqual([]);
   });
-  it("warns below two line widths and blocks below one", () => {
+  it("warns below two line widths and blocks below a quarter line (Cura min_feature_size)", () => {
     expect(severities(only("wall-too-thin", input([{ id: "w", type: "wall", thicknessMm: 0.6 }])))).toEqual(["warning"]);
-    expect(severities(only("wall-too-thin", input([{ id: "w", type: "wall", thicknessMm: 0.3 }])))).toEqual(["blocked"]);
+    expect(severities(only("wall-too-thin", input([{ id: "w", type: "wall", thicknessMm: 0.08 }])))).toEqual(["blocked"]);
   });
   it("scales with nozzle diameter", () => {
     expect(severities(only("wall-too-thin", input([{ id: "w", type: "wall", thicknessMm: 1.0 }], { process: { nozzleMm: 0.6 } })))).toEqual(["warning"]);

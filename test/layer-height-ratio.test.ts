@@ -9,7 +9,7 @@ describe("layer-height-ratio", () => {
     expect(severities(only("layer-height-ratio", input([], { process: { layerHeightMm: 0.35 } })))).toEqual(["warning"]);
   });
   it("info when very thin", () => {
-    expect(severities(only("layer-height-ratio", input([], { process: { layerHeightMm: 0.05 } })))).toEqual(["info"]);
+    expect(severities(only("layer-height-ratio", input([], { process: { layerHeightMm: 0.03 } })))).toEqual(["info"]);
   });
   it("skips without layer height", () => {
     expect(only("layer-height-ratio", input([], { process: { layerHeightMm: undefined } })).skipped).toHaveLength(1);

@@ -10,6 +10,6 @@ describe("wall-slender", () => {
     expect(severities(only("wall-slender", input([{ id: "w", type: "wall", thicknessMm: 1, heightMm: 25, freeStanding: true }])))).toEqual(["warning"]);
   });
   it("skips when freeStanding is unknown", () => {
-    expect(only("wall-slender", input([{ id: "w", type: "wall", thicknessMm: 1, heightMm: 25 }])).skipped[0]!.why).toContain("freeStanding");
+    expect(only("wall-slender", input([{ id: "w", type: "wall", thicknessMm: 1, heightMm: 25 }])).skipped[0]!.needs).toEqual(["p.w.freeStanding"]);
   });
 });

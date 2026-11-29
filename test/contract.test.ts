@@ -26,10 +26,10 @@ describe("contract", () => {
     const keys = (o: object) => Object.entries(o).flatMap(([k, v]) => (typeof v === "function" ? [k] : Object.keys(v).map((s) => `${k}.${s}`))).sort();
     expect(keys(en)).toEqual(keys(ko));
   });
-  const thin = input([{ id: "w", type: "wall", thicknessMm: 0.3 }]);
+  const thin = input([{ id: "w", type: "wall", thicknessMm: 0.05 }]);
   it("defaults to Korean and switches to English", () => {
     expect(checkPrint(thin).findings[0]!.message).toMatch(/[가-힣]/);
-    expect(checkPrint(thin, { locale: "en" }).findings[0]!.message).toMatch(/^The wall/);
+    expect(checkPrint(thin, { locale: "en" }).findings[0]!.message).toMatch(/^P wall/);
   });
   it("honours disable and counts the summary", () => {
     const r = checkPrint(thin);
