@@ -34,3 +34,11 @@ describe("fit-clearance", () => {
     expect(only("fit-clearance", { process: FDM, parts, fits: [{ id: "f", kind: "slip", hole: { part: "nope" }, shaft: { part: "lid", feature: "pin" } }] }).skipped[0]!.why).toContain("nope");
   });
 });
+
+describe("fit-clearance: zero clearance", () => {
+  it("has its own message for a line-to-line slide fit", () => {
+    const r = run({ kind: "slot", hole: { part: "box", sizeMm: 3 } }, 0.1);
+    expect(severities(r)).toEqual(["warning"]);
+    expect(r.findings[0]!.message).toContain("틈이 0");
+  });
+});

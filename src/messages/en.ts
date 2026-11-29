@@ -176,6 +176,11 @@ export const en: Messages = {
       evidence: `nominal gap ${n(p.gap)} mm < 0 (${p.kind})`,
       fix: "Enlarge the hole or slot, or shrink the inner part, to leave at least 0.2–0.4 mm."
     }),
+    zero: (p: Ref & { gap: number; min: number; max: number; tol: number; kind: string }): Msg => ({
+      message: `${p.ref}: the design has zero clearance (line-to-line). A slide-in fit then fails to go in with a little error and is loose with the opposite error; you cannot tell which until it is printed.`,
+      evidence: `nominal gap ${n(p.gap)} mm (${p.kind}); with ±${n(p.tol)} mm the worst case is ${n(p.min)} to ${n(p.max)} mm`,
+      fix: "Instead of sliding it in, fix it with double-sided tape, glue or a screw; or give it 0.2–0.4 mm clearance and a separate way to hold it."
+    }),
     mayNotFit: (p: Ref & { gap: number; min: number; max: number; tol: number }): Msg => ({
       message: `${p.ref}: if the printer's errors add up the wrong way, it will not go in.`,
       evidence: `nominal gap ${n(p.gap)} mm; with ±${n(p.tol)} mm the worst case is ${n(p.min)} to ${n(p.max)} mm`,

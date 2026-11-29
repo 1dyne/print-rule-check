@@ -1,0 +1,334 @@
+{
+  "_about": {
+    "title": "Samantha stock scale — first design (pedestal as slot fit), before commit cc4ff63",
+    "sources": [
+      "1dyne/vibe-forge apps/web/lib/bench/sam-seed.json (set_housing_plan)",
+      "1dyne/sam-stock-audit-mate@9e39560 hardware/housing/sam_housing.scad",
+      "1dyne/sam-stock-audit-mate hardware/housing/FINAL/*.stl (copied to examples/sam-stl, MIT)"
+    ],
+    "conversion": [
+      "Same as sam-scale.json, except the pedestal join: the seed before 1dyne/vibe-forge commit cc4ff63 said method = slot, detail '흰 보드의 왼쪽 밑에 밀어 넣고, ㄴ자의 세운 턱이 보드 뒤에 오게 놓음' (slide it under the left side of the board). The space under the AtomS3 is ATOM_Z0 − FLOOR = 6.8 mm (measured stack, .scad) and the pedestal block is 6.8 mm tall. Nothing else holds it."
+    ]
+  },
+  "process": {
+    "kind": "fdm",
+    "nozzleMm": 0.4,
+    "material": "PLA",
+    "supportsAllowed": false,
+    "toleranceMm": 0.3
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "몸통",
+      "sizeMm": [
+        88,
+        58,
+        21
+      ],
+      "orientation": "floor on the bed",
+      "features": [
+        {
+          "id": "side-wall",
+          "type": "wall",
+          "thicknessMm": 1.2,
+          "heightMm": 21,
+          "freeStanding": false,
+          "note": "WALL = 1.2"
+        },
+        {
+          "id": "floor",
+          "type": "wall",
+          "thicknessMm": 2,
+          "freeStanding": false,
+          "note": "FLOOR = 2"
+        },
+        {
+          "id": "brow-boss-1",
+          "type": "boss",
+          "outerDiameterMm": 6,
+          "holeDiameterMm": 2.7,
+          "heightMm": 21
+        },
+        {
+          "id": "brow-boss-2",
+          "type": "boss",
+          "outerDiameterMm": 6,
+          "holeDiameterMm": 2.7,
+          "heightMm": 21
+        },
+        {
+          "id": "pin-hole-1",
+          "type": "hole",
+          "diameterMm": 2.7,
+          "axis": "vertical",
+          "through": false,
+          "depthMm": 5
+        },
+        {
+          "id": "pin-hole-2",
+          "type": "hole",
+          "diameterMm": 2.7,
+          "axis": "vertical",
+          "through": false,
+          "depthMm": 5
+        },
+        {
+          "id": "pin-hole-3",
+          "type": "hole",
+          "diameterMm": 2.7,
+          "axis": "vertical",
+          "through": false,
+          "depthMm": 5,
+          "note": "in the 4×6 block against the left wall"
+        },
+        {
+          "id": "cable-post-1",
+          "type": "pin",
+          "diameterMm": 3.5,
+          "heightMm": 9,
+          "axis": "vertical",
+          "note": "cable storage post"
+        },
+        {
+          "id": "cable-post-2",
+          "type": "pin",
+          "diameterMm": 3.5,
+          "heightMm": 9,
+          "axis": "vertical"
+        },
+        {
+          "id": "m5-loadcell-1",
+          "type": "screw",
+          "screw": "M5",
+          "method": "clearance",
+          "holeDiameterMm": 5.5,
+          "axis": "vertical",
+          "depthMm": 6,
+          "clampsPrintedPart": true,
+          "loadPath": "measurement",
+          "note": "M5×16 countersunk from below; clamps the load cell's fixed end onto the printed 4 mm spacer"
+        },
+        {
+          "id": "m5-loadcell-2",
+          "type": "screw",
+          "screw": "M5",
+          "method": "clearance",
+          "holeDiameterMm": 5.5,
+          "axis": "vertical",
+          "depthMm": 6,
+          "clampsPrintedPart": true,
+          "loadPath": "measurement"
+        },
+        {
+          "id": "usb-c-notch",
+          "type": "opening",
+          "widthMm": 13.6,
+          "heightMm": 8.05,
+          "connector": {
+            "name": "USB-C",
+            "widthMm": 12.5,
+            "heightMm": 6.5
+          },
+          "note": "U-notch, top closed by the brow at z=21: height = 21 − (USB_C − 3.75) = 8.05. Plug body '약 12.5x6.5' from the .scad comment (power-bank plug), not measured here"
+        },
+        {
+          "id": "board-gap",
+          "type": "slot",
+          "widthMm": 6.8,
+          "note": "floor top to AtomS3 underside (ATOM_Z0 − FLOOR); set by the board stack, not by printing"
+        }
+      ]
+    },
+    {
+      "id": "brow",
+      "name": "앞쪽 띠",
+      "sizeMm": [
+        88,
+        28,
+        7
+      ],
+      "orientation": "upside down (pins point up)",
+      "features": [
+        {
+          "id": "plate",
+          "type": "wall",
+          "thicknessMm": 3,
+          "freeStanding": false
+        },
+        {
+          "id": "rib",
+          "type": "wall",
+          "thicknessMm": 1.6,
+          "heightMm": 2,
+          "freeStanding": true
+        },
+        {
+          "id": "pin-1",
+          "type": "pin",
+          "diameterMm": 2.4,
+          "heightMm": 4,
+          "axis": "vertical"
+        },
+        {
+          "id": "pin-2",
+          "type": "pin",
+          "diameterMm": 2.4,
+          "heightMm": 4,
+          "axis": "vertical"
+        },
+        {
+          "id": "pin-3",
+          "type": "pin",
+          "diameterMm": 2.4,
+          "heightMm": 4,
+          "axis": "vertical"
+        }
+      ]
+    },
+    {
+      "id": "pan",
+      "name": "저울판",
+      "sizeMm": [
+        88,
+        28.5,
+        6.7
+      ],
+      "orientation": "upside down (spacer and rib point up)",
+      "features": [
+        {
+          "id": "plate",
+          "type": "wall",
+          "thicknessMm": 2.4,
+          "freeStanding": false,
+          "note": "PAN_T = 2.4"
+        },
+        {
+          "id": "rib",
+          "type": "wall",
+          "thicknessMm": 2,
+          "heightMm": 2.5,
+          "freeStanding": true
+        },
+        {
+          "id": "m4-loadcell-1",
+          "type": "screw",
+          "screw": "M4",
+          "method": "clearance",
+          "holeDiameterMm": 4.5,
+          "axis": "vertical",
+          "depthMm": 6.7,
+          "clampsPrintedPart": true,
+          "loadPath": "measurement",
+          "note": "M4×20 countersunk from the top; clamps the pan's printed 4.3 mm spacer onto the load cell's free end"
+        },
+        {
+          "id": "m4-loadcell-2",
+          "type": "screw",
+          "screw": "M4",
+          "method": "clearance",
+          "holeDiameterMm": 4.5,
+          "axis": "vertical",
+          "depthMm": 6.7,
+          "clampsPrintedPart": true,
+          "loadPath": "measurement"
+        }
+      ]
+    },
+    {
+      "id": "pedestal",
+      "name": "받침대",
+      "sizeMm": [
+        15.5,
+        26,
+        12.8
+      ],
+      "orientation": "as modelled (base on the bed)",
+      "features": [
+        {
+          "id": "block",
+          "type": "tab",
+          "thicknessMm": 6.8,
+          "note": "ATOM_Z0 − FLOOR: fills the space under the AtomS3"
+        },
+        {
+          "id": "back-lip",
+          "type": "wall",
+          "thicknessMm": 2,
+          "heightMm": 6,
+          "freeStanding": true,
+          "note": "the part of the L that stands above the block"
+        }
+      ]
+    },
+    {
+      "id": "usbcap",
+      "name": "USB-C 마개",
+      "sizeMm": [
+        17,
+        3.2,
+        9.6
+      ],
+      "orientation": "lying on its face",
+      "features": [
+        {
+          "id": "plug",
+          "type": "tab",
+          "thicknessMm": 13.3,
+          "note": "width of the part that goes into the 13.6 mm notch"
+        },
+        {
+          "id": "rim",
+          "type": "wall",
+          "thicknessMm": 0.8,
+          "freeStanding": false
+        }
+      ]
+    }
+  ],
+  "fits": [
+    {
+      "id": "brow-pins",
+      "kind": "slip",
+      "hole": {
+        "part": "body",
+        "feature": "pin-hole-1"
+      },
+      "shaft": {
+        "part": "brow",
+        "feature": "pin-1"
+      },
+      "retention": "friction",
+      "note": "Seed says join = snap ('핀 3개를 몸통 보스 구멍에 끼움'), but the .scad has plain Ø2.4 pins in Ø2.7 holes, no hook. Same for all three pins."
+    },
+    {
+      "id": "usbcap-in-notch",
+      "kind": "slip",
+      "hole": {
+        "part": "body",
+        "feature": "usb-c-notch",
+        "sizeMm": 13.6
+      },
+      "shaft": {
+        "part": "usbcap",
+        "feature": "plug"
+      },
+      "retention": "friction",
+      "note": "removable cover, pulled out by the finger tab"
+    },
+    {
+      "id": "pedestal-under-board",
+      "kind": "slot",
+      "hole": {
+        "part": "body",
+        "feature": "board-gap"
+      },
+      "shaft": {
+        "part": "pedestal",
+        "feature": "block"
+      },
+      "retention": "none",
+      "note": "seed before cc4ff63: join method slot"
+    }
+  ]
+}

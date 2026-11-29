@@ -10,7 +10,7 @@ export const info: PrintRuleInfo = {
   assumption: true,
   level: "parametric",
   maxSeverity: "blocked",
-  threshold: `slip/slot: blocked when nominal gap < 0, warning when worst-case gap < 0, info when worst-case gap > ${SLIP_LOOSE_MM} mm. press: warning when nominal gap ≥ 0, when the worst-case range crosses 0, or when worst-case interference > ${PRESS_MAX_INTERFERENCE_MM} mm`,
+  threshold: `slip/slot: blocked when nominal gap < 0, warning when nominal gap = 0 (line-to-line) or worst-case gap < 0, info when worst-case gap > ${SLIP_LOOSE_MM} mm. press: warning when nominal gap ≥ 0, when the worst-case range crosses 0, or when worst-case interference > ${PRESS_MAX_INTERFERENCE_MM} mm`,
   verifyAgainst: "Prusa Knowledge Base / Protolabs-Hubs FDM guidance on clearance for connecting parts; your printer's measured hole and pin error (print a tolerance test)"
 };
 
@@ -29,6 +29,7 @@ export const rule: Rule<Ctx> = {
         else if (-r.min > PRESS_MAX_INTERFERENCE_MM) ctx.emit(info.id, "warning", affected, m.crack({ ref, gap: r.gap, min: r.min, limit: PRESS_MAX_INTERFERENCE_MM }));
       } else {
         if (r.gap < 0) ctx.emit(info.id, "blocked", affected, m.noRoom({ ref, gap: r.gap, kind: fit.kind }));
+        else if (Math.abs(r.gap) < 1e-9) ctx.emit(info.id, "warning", affected, m.zero({ ...p, kind: fit.kind }));
         else if (r.min < 0) ctx.emit(info.id, "warning", affected, m.mayNotFit(p));
         else if (r.max > SLIP_LOOSE_MM) ctx.emit(info.id, "info", affected, m.loose({ ...p, limit: SLIP_LOOSE_MM }));
       }

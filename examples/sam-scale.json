@@ -1,0 +1,319 @@
+{
+  "_about": {
+    "title": "Samantha stock scale (사만다 재고 저울) — 3D-printed housing, final design",
+    "sources": [
+      "1dyne/vibe-forge apps/web/lib/bench/sam-seed.json (set_housing_plan)",
+      "1dyne/sam-stock-audit-mate@9e39560 hardware/housing/sam_housing.scad",
+      "1dyne/sam-stock-audit-mate hardware/housing/FINAL/*.stl (copied to examples/sam-stl, MIT)"
+    ],
+    "conversion": [
+      "Dimensions come from sam_housing.scad (the file the STLs were made from). Where the seed and the .scad differ, the .scad wins: body wall is 1.2 mm in the .scad (seed says 2), pan is 2.4 mm (seed says 3).",
+      "Nozzle 0.4 mm comes from the .scad comment 'WALL = 1.2 = 0.4노즐 3줄'. Layer height and printer bed size are not recorded anywhere, so they are left out (the checker reports them as skipped).",
+      "toleranceMm 0.3 is the seed's region toleranceMm (and the .scad TOL). It is used here as the ± error of every printed dimension, which is a pessimistic reading: Dalgrak calls it a fit allowance.",
+      "Supports: the seed's process says '서포트 없음' for every part, so supportsAllowed = false.",
+      "The face cap (cap) and the AtomS3 itself are not part of the seed's four regions; the USB-C cover (usbcap) is in the FINAL folder and is included.",
+      "The pedestal is stuck down with double-sided tape (seed after commit cc4ff63), so it has no fit here. See sam-scale-slot-v0.json for the first design, where it was a slot fit."
+    ]
+  },
+  "process": {
+    "kind": "fdm",
+    "nozzleMm": 0.4,
+    "material": "PLA",
+    "supportsAllowed": false,
+    "toleranceMm": 0.3
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "몸통",
+      "sizeMm": [
+        88,
+        58,
+        21
+      ],
+      "orientation": "floor on the bed",
+      "features": [
+        {
+          "id": "side-wall",
+          "type": "wall",
+          "thicknessMm": 1.2,
+          "heightMm": 21,
+          "freeStanding": false,
+          "note": "WALL = 1.2"
+        },
+        {
+          "id": "floor",
+          "type": "wall",
+          "thicknessMm": 2,
+          "freeStanding": false,
+          "note": "FLOOR = 2"
+        },
+        {
+          "id": "brow-boss-1",
+          "type": "boss",
+          "outerDiameterMm": 6,
+          "holeDiameterMm": 2.7,
+          "heightMm": 21
+        },
+        {
+          "id": "brow-boss-2",
+          "type": "boss",
+          "outerDiameterMm": 6,
+          "holeDiameterMm": 2.7,
+          "heightMm": 21
+        },
+        {
+          "id": "pin-hole-1",
+          "type": "hole",
+          "diameterMm": 2.7,
+          "axis": "vertical",
+          "through": false,
+          "depthMm": 5
+        },
+        {
+          "id": "pin-hole-2",
+          "type": "hole",
+          "diameterMm": 2.7,
+          "axis": "vertical",
+          "through": false,
+          "depthMm": 5
+        },
+        {
+          "id": "pin-hole-3",
+          "type": "hole",
+          "diameterMm": 2.7,
+          "axis": "vertical",
+          "through": false,
+          "depthMm": 5,
+          "note": "in the 4×6 block against the left wall"
+        },
+        {
+          "id": "cable-post-1",
+          "type": "pin",
+          "diameterMm": 3.5,
+          "heightMm": 9,
+          "axis": "vertical",
+          "note": "cable storage post"
+        },
+        {
+          "id": "cable-post-2",
+          "type": "pin",
+          "diameterMm": 3.5,
+          "heightMm": 9,
+          "axis": "vertical"
+        },
+        {
+          "id": "m5-loadcell-1",
+          "type": "screw",
+          "screw": "M5",
+          "method": "clearance",
+          "holeDiameterMm": 5.5,
+          "axis": "vertical",
+          "depthMm": 6,
+          "clampsPrintedPart": true,
+          "loadPath": "measurement",
+          "note": "M5×16 countersunk from below; clamps the load cell's fixed end onto the printed 4 mm spacer"
+        },
+        {
+          "id": "m5-loadcell-2",
+          "type": "screw",
+          "screw": "M5",
+          "method": "clearance",
+          "holeDiameterMm": 5.5,
+          "axis": "vertical",
+          "depthMm": 6,
+          "clampsPrintedPart": true,
+          "loadPath": "measurement"
+        },
+        {
+          "id": "usb-c-notch",
+          "type": "opening",
+          "widthMm": 13.6,
+          "heightMm": 8.05,
+          "connector": {
+            "name": "USB-C",
+            "widthMm": 12.5,
+            "heightMm": 6.5
+          },
+          "note": "U-notch, top closed by the brow at z=21: height = 21 − (USB_C − 3.75) = 8.05. Plug body '약 12.5x6.5' from the .scad comment (power-bank plug), not measured here"
+        }
+      ]
+    },
+    {
+      "id": "brow",
+      "name": "앞쪽 띠",
+      "sizeMm": [
+        88,
+        28,
+        7
+      ],
+      "orientation": "upside down (pins point up)",
+      "features": [
+        {
+          "id": "plate",
+          "type": "wall",
+          "thicknessMm": 3,
+          "freeStanding": false
+        },
+        {
+          "id": "rib",
+          "type": "wall",
+          "thicknessMm": 1.6,
+          "heightMm": 2,
+          "freeStanding": true
+        },
+        {
+          "id": "pin-1",
+          "type": "pin",
+          "diameterMm": 2.4,
+          "heightMm": 4,
+          "axis": "vertical"
+        },
+        {
+          "id": "pin-2",
+          "type": "pin",
+          "diameterMm": 2.4,
+          "heightMm": 4,
+          "axis": "vertical"
+        },
+        {
+          "id": "pin-3",
+          "type": "pin",
+          "diameterMm": 2.4,
+          "heightMm": 4,
+          "axis": "vertical"
+        }
+      ]
+    },
+    {
+      "id": "pan",
+      "name": "저울판",
+      "sizeMm": [
+        88,
+        28.5,
+        6.7
+      ],
+      "orientation": "upside down (spacer and rib point up)",
+      "features": [
+        {
+          "id": "plate",
+          "type": "wall",
+          "thicknessMm": 2.4,
+          "freeStanding": false,
+          "note": "PAN_T = 2.4"
+        },
+        {
+          "id": "rib",
+          "type": "wall",
+          "thicknessMm": 2,
+          "heightMm": 2.5,
+          "freeStanding": true
+        },
+        {
+          "id": "m4-loadcell-1",
+          "type": "screw",
+          "screw": "M4",
+          "method": "clearance",
+          "holeDiameterMm": 4.5,
+          "axis": "vertical",
+          "depthMm": 6.7,
+          "clampsPrintedPart": true,
+          "loadPath": "measurement",
+          "note": "M4×20 countersunk from the top; clamps the pan's printed 4.3 mm spacer onto the load cell's free end"
+        },
+        {
+          "id": "m4-loadcell-2",
+          "type": "screw",
+          "screw": "M4",
+          "method": "clearance",
+          "holeDiameterMm": 4.5,
+          "axis": "vertical",
+          "depthMm": 6.7,
+          "clampsPrintedPart": true,
+          "loadPath": "measurement"
+        }
+      ]
+    },
+    {
+      "id": "pedestal",
+      "name": "받침대",
+      "sizeMm": [
+        15.5,
+        26,
+        12.8
+      ],
+      "orientation": "as modelled (base on the bed)",
+      "features": [
+        {
+          "id": "block",
+          "type": "tab",
+          "thicknessMm": 6.8,
+          "note": "ATOM_Z0 − FLOOR: fills the space under the AtomS3"
+        },
+        {
+          "id": "back-lip",
+          "type": "wall",
+          "thicknessMm": 2,
+          "heightMm": 6,
+          "freeStanding": true,
+          "note": "the part of the L that stands above the block"
+        }
+      ]
+    },
+    {
+      "id": "usbcap",
+      "name": "USB-C 마개",
+      "sizeMm": [
+        17,
+        3.2,
+        9.6
+      ],
+      "orientation": "lying on its face",
+      "features": [
+        {
+          "id": "plug",
+          "type": "tab",
+          "thicknessMm": 13.3,
+          "note": "width of the part that goes into the 13.6 mm notch"
+        },
+        {
+          "id": "rim",
+          "type": "wall",
+          "thicknessMm": 0.8,
+          "freeStanding": false
+        }
+      ]
+    }
+  ],
+  "fits": [
+    {
+      "id": "brow-pins",
+      "kind": "slip",
+      "hole": {
+        "part": "body",
+        "feature": "pin-hole-1"
+      },
+      "shaft": {
+        "part": "brow",
+        "feature": "pin-1"
+      },
+      "retention": "friction",
+      "note": "Seed says join = snap ('핀 3개를 몸통 보스 구멍에 끼움'), but the .scad has plain Ø2.4 pins in Ø2.7 holes, no hook. Same for all three pins."
+    },
+    {
+      "id": "usbcap-in-notch",
+      "kind": "slip",
+      "hole": {
+        "part": "body",
+        "feature": "usb-c-notch",
+        "sizeMm": 13.6
+      },
+      "shaft": {
+        "part": "usbcap",
+        "feature": "plug"
+      },
+      "retention": "friction",
+      "note": "removable cover, pulled out by the finger tab"
+    }
+  ]
+}
