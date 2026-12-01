@@ -1,15 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { input, only, RESIN, severities } from "./helpers.js";
 
-describe("bridge-too-long", () => {
-  it("passes a short bridge", () => {
-    expect(only("bridge-too-long", input([{ id: "b", type: "bridge", spanMm: 8 }])).findings).toEqual([]);
+describe("bridge-too-long (Hubs 5 mm FDM, Formlabs 29 mm resin)", () => {
+  it("passes a 5 mm FDM bridge and a 25 mm resin span", () => {
+    expect(only("bridge-too-long", input([{ id: "b", type: "bridge", spanMm: 5 }])).findings).toEqual([]);
+    expect(only("bridge-too-long", input([{ id: "b", type: "bridge", spanMm: 25 }], { process: RESIN })).findings).toEqual([]);
   });
-  it("warns on a long bridge and blocks a very long one", () => {
-    expect(severities(only("bridge-too-long", input([{ id: "b", type: "bridge", spanMm: 20 }])))).toEqual(["warning"]);
-    expect(severities(only("bridge-too-long", input([{ id: "b", type: "bridge", spanMm: 80 }])))).toEqual(["blocked"]);
+  it("warns on longer spans", () => {
+    expect(severities(only("bridge-too-long", input([{ id: "b", type: "bridge", spanMm: 8 }])))).toEqual(["warning"]);
+    expect(severities(only("bridge-too-long", input([{ id: "b", type: "bridge", spanMm: 35 }], { process: RESIN })))).toEqual(["warning"]);
   });
-  it("informs for resin", () => {
-    expect(severities(only("bridge-too-long", input([{ id: "b", type: "bridge", spanMm: 20 }], { process: RESIN })))).toEqual(["info"]);
+  it("ignores supported bridges", () => {
+    expect(only("bridge-too-long", input([{ id: "b", type: "bridge", spanMm: 80, supported: true }])).findings).toEqual([]);
   });
 });

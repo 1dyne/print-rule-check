@@ -1,6 +1,6 @@
 {
   "name": "print-rule-check",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design-rule checker for 3D-printed device housings: wall, overhang, bridge, holes, fits, screws, inserts, text, bed size. Pure TypeScript, no runtime dependencies.",
   "license": "MIT",
   "type": "module",
