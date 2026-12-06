@@ -1,14 +1,12 @@
 {
   "_about": {
-    "title": "Samantha stock scale — first design (pedestal as slot fit), before commit cc4ff63",
+    "title": "Load-cell stock scale — first design (pedestal as slot fit)",
     "sources": [
-      "1dyne/vibe-forge apps/web/lib/bench/sam-seed.json (set_housing_plan)",
-      "1dyne/sam-stock-audit-mate@9e39560 hardware/housing/sam_housing.scad",
-      "1dyne/sam-stock-audit-mate hardware/housing/FINAL/*.stl (copied to examples/sam-stl, MIT)"
+      "Converted from an in-house design: its housing plan and the CAD source (.scad) the printed parts were made from"
     ],
     "conversion": [
-      "Same as sam-scale.json, except the pedestal join: the seed before 1dyne/vibe-forge commit cc4ff63 said method = slot, detail '흰 보드의 왼쪽 밑에 밀어 넣고, ㄴ자의 세운 턱이 보드 뒤에 오게 놓음' (slide it under the left side of the board). The space under the AtomS3 is ATOM_Z0 − FLOOR = 6.8 mm (measured stack, .scad) and the pedestal block is 6.8 mm tall. Nothing else holds it.",
-      "The seed's toleranceMm 0.3 (and the .scad TOL) is a design allowance, not printer error. It is not used as process.dimensionalErrorMm: the printer's real error is unknown, so worst-case fit checks use the assumed default (rule fit-margin, marked in the evidence). The 0.3 mm clearances are visible in the sizes themselves (Ø2.4 pins in Ø2.7 holes, 13.3 cover in a 13.6 notch).",
+      "Same as load-cell-scale.json, except the pedestal join: the first housing plan said method = slot, detail '흰 보드의 왼쪽 밑에 밀어 넣고, ㄴ자의 세운 턱이 보드 뒤에 오게 놓음' (slide it under the left side of the board). The space under the AtomS3 is ATOM_Z0 − FLOOR = 6.8 mm (measured stack, .scad) and the pedestal block is 6.8 mm tall. Nothing else holds it.",
+      "The housing plan's toleranceMm 0.3 (and the .scad TOL) is a design allowance, not printer error. It is not used as process.dimensionalErrorMm: the printer's real error is unknown, so worst-case fit checks use the assumed default (rule fit-margin, marked in the evidence). The 0.3 mm clearances are visible in the sizes themselves (Ø2.4 pins in Ø2.7 holes, 13.3 cover in a 13.6 notch).",
       "Part, feature and fit names are Korean display names for messages; ids stay in `affected`."
     ]
   },
@@ -327,7 +325,7 @@
         "feature": "pin-1"
       },
       "retention": "friction",
-      "note": "Seed says join = snap ('핀 3개를 몸통 보스 구멍에 끼움'), but the .scad has plain Ø2.4 pins in Ø2.7 holes, no hook. Same for all three pins.",
+      "note": "The housing plan says join = snap ('핀 3개를 몸통 보스 구멍에 끼움'), but the .scad has plain Ø2.4 pins in Ø2.7 holes, no hook. Same for all three pins.",
       "designClearanceMm": 0.3
     },
     {
@@ -360,7 +358,7 @@
         "feature": "block"
       },
       "retention": "none",
-      "note": "seed before cc4ff63: join method slot",
+      "note": "first design: join method slot",
       "designClearanceMm": 0
     }
   ]

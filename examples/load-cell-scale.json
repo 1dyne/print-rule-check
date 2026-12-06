@@ -1,18 +1,16 @@
 {
   "_about": {
-    "title": "Samantha stock scale (사만다 재고 저울) — 3D-printed housing, final design",
+    "title": "Load-cell stock scale (로드셀 저울 예시) — 3D-printed housing, final design",
     "sources": [
-      "1dyne/vibe-forge apps/web/lib/bench/sam-seed.json (set_housing_plan)",
-      "1dyne/sam-stock-audit-mate@9e39560 hardware/housing/sam_housing.scad",
-      "1dyne/sam-stock-audit-mate hardware/housing/FINAL/*.stl (copied to examples/sam-stl, MIT)"
+      "Converted from an in-house design: its housing plan and the CAD source (.scad) the printed parts were made from"
     ],
     "conversion": [
-      "Dimensions come from sam_housing.scad (the file the STLs were made from). Where the seed and the .scad differ, the .scad wins: body wall is 1.2 mm in the .scad (seed says 2), pan is 2.4 mm (seed says 3).",
+      "Dimensions come from the design's CAD source (the .scad the printed parts were made from). Where the housing plan and the .scad differ, the .scad wins: body wall is 1.2 mm in the .scad (plan says 2), pan is 2.4 mm (plan says 3).",
       "Nozzle 0.4 mm comes from the .scad comment 'WALL = 1.2 = 0.4노즐 3줄'. Layer height and printer bed size are not recorded anywhere, so they are left out (the checker reports them as skipped).",
-      "Supports: the seed's process says '서포트 없음' for every part, so supportsAllowed = false.",
-      "The face cap (cap) and the AtomS3 itself are not part of the seed's four regions; the USB-C cover (usbcap) is in the FINAL folder and is included.",
-      "The pedestal is stuck down with double-sided tape (seed after commit cc4ff63), so it has no fit here. See sam-scale-slot-v0.json for the first design, where it was a slot fit.",
-      "The seed's toleranceMm 0.3 (and the .scad TOL) is a design allowance, not printer error. It is not used as process.dimensionalErrorMm: the printer's real error is unknown, so worst-case fit checks use the assumed default (rule fit-margin, marked in the evidence). The 0.3 mm clearances are visible in the sizes themselves (Ø2.4 pins in Ø2.7 holes, 13.3 cover in a 13.6 notch).",
+      "Supports: the housing plan's process says '서포트 없음' for every part, so supportsAllowed = false.",
+      "The face cap (cap) and the AtomS3 itself are not part of the housing plan's four regions; the USB-C cover (usbcap) is one of the printed parts and is included.",
+      "The pedestal is stuck down with double-sided tape (changed during assembly), so it has no fit here. See load-cell-scale-slot-v0.json for the first design, where it was a slot fit.",
+      "The housing plan's toleranceMm 0.3 (and the .scad TOL) is a design allowance, not printer error. It is not used as process.dimensionalErrorMm: the printer's real error is unknown, so worst-case fit checks use the assumed default (rule fit-margin, marked in the evidence). The 0.3 mm clearances are visible in the sizes themselves (Ø2.4 pins in Ø2.7 holes, 13.3 cover in a 13.6 notch).",
       "Part, feature and fit names are Korean display names for messages; ids stay in `affected`."
     ]
   },
@@ -324,7 +322,7 @@
         "feature": "pin-1"
       },
       "retention": "friction",
-      "note": "Seed says join = snap ('핀 3개를 몸통 보스 구멍에 끼움'), but the .scad has plain Ø2.4 pins in Ø2.7 holes, no hook. Same for all three pins.",
+      "note": "The housing plan says join = snap ('핀 3개를 몸통 보스 구멍에 끼움'), but the .scad has plain Ø2.4 pins in Ø2.7 holes, no hook. Same for all three pins.",
       "designClearanceMm": 0.3
     },
     {
